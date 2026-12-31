@@ -18,6 +18,7 @@
   --bg:#0e1014; --bg2:#12151b; --fg:#e9ecf1; --muted:#98a2b3;
   --tile:#171b23; --tile-line:#2c3340; --tile-line-active:#5b6577;
   --key:#232a35; --key-fg:#e9ecf1; --key-shadow:#0006;
+  --key-absent:#0e1116; --key-absent-fg:#4b5361;
   --green:#3aa55b; --yellow:#c9a227; --grey:#3b4250;
   --accent:#3aa55b; --pill:#1b2029; --border:#242b36;
   --modal:#151a22; --overlay:#000a;
@@ -28,6 +29,7 @@ html[data-theme="light"]{
   --bg:#f6f7f9; --bg2:#ffffff; --fg:#14171c; --muted:#5f6b7a;
   --tile:#ffffff; --tile-line:#d3d8e0; --tile-line-active:#8b95a5;
   --key:#e5e8ee; --key-fg:#14171c; --key-shadow:#0001;
+  --key-absent:#8b95a3; --key-absent-fg:#f4f7fa;
   --green:#3aa55b; --yellow:#c9a227; --grey:#9aa4b2;
   --accent:#2f8f4e; --pill:#e9ecf1; --border:#dfe3ea;
   --modal:#ffffff; --overlay:#0b0e13aa;
@@ -115,8 +117,7 @@ html[data-theme="light"] .tile.absent{color:#fff}
 .key.wide{flex:1.55 1 0; font-size:11.5px; letter-spacing:.04em}
 .key.correct{background:var(--green);color:#fff}
 .key.present{background:var(--yellow);color:#1a1a12}
-.key.absent{background:var(--grey);color:#cfd6e2}
-html[data-theme="light"] .key.absent{color:#fff}
+.key.absent{background:var(--key-absent);color:var(--key-absent-fg)}
 /* modal */
 #overlay{
   position:fixed; inset:0; background:var(--overlay); display:none;
@@ -409,7 +410,6 @@ function submit(){
   S.current = "";
   S.busy = true;
   clearRow(idx + 1);
-  paintKeyboard();
 
   var won = guess === S.answer;
   for(var i=0;i<COLS;i++){
@@ -427,6 +427,7 @@ function submit(){
 
   setTimeout(function(){
     S.busy = false;
+    paintKeyboard();
     if(won){
       S.status = "won";
       for(var i2=0;i2<COLS;i2++){
